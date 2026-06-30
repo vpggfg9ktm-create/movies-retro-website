@@ -1,0 +1,422 @@
+:root {
+  color-scheme: dark;
+  --paper: #f3d59b;
+  --paper-dark: #c99555;
+  --ink: #251713;
+  --night: #150f10;
+  --wine: #7a211f;
+  --red: #b43b31;
+  --gold: #f5c85b;
+  --green: #5c8f7d;
+  --cream: #fff3d0;
+  --line: rgba(255, 243, 208, 0.18);
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--night);
+}
+
+body {
+  min-height: 100%;
+  margin: 0;
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", "Songti SC", "SimSun", serif;
+  letter-spacing: 0;
+  background:
+    linear-gradient(rgba(255, 243, 208, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 243, 208, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 20% 10%, rgba(180, 59, 49, 0.24), transparent 24rem),
+    radial-gradient(circle at 88% 18%, rgba(245, 200, 91, 0.16), transparent 22rem),
+    linear-gradient(145deg, #120c0d 0%, #261313 48%, #100d0d 100%);
+  background-size: 18px 18px, 18px 18px, auto, auto, auto;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  opacity: 0.28;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0, transparent 2px, rgba(255,255,255,0.045) 3px),
+    repeating-linear-gradient(90deg, transparent 0, transparent 46px, rgba(0,0,0,0.16) 47px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-shell,
+.detail-shell {
+  position: relative;
+  width: min(1160px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 56px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 380px;
+  padding: 34px;
+  border: 1px solid rgba(245, 200, 91, 0.28);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(122, 33, 31, 0.92), rgba(30, 17, 15, 0.9)),
+    var(--wine);
+  box-shadow: var(--shadow);
+}
+
+.film-strip {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 86px;
+  border-right: 1px solid rgba(245, 200, 91, 0.28);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 18px, rgba(245, 200, 91, 0.82) 18px 28px, transparent 28px 46px),
+    #140d0d;
+  opacity: 0.78;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin-left: 86px;
+  padding: 34px 0 24px;
+}
+
+.kicker {
+  margin: 0 0 14px;
+  color: var(--gold);
+  font-family: Arial, "PingFang SC", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+.hero h1 {
+  margin-bottom: 18px;
+  color: var(--paper);
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.9;
+  text-shadow: 0 4px 0 #4a1716, 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.lead {
+  max-width: 680px;
+  margin-bottom: 0;
+  color: rgba(255, 243, 208, 0.82);
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.marquee {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-left: 86px;
+}
+
+.marquee-item,
+.control-panel,
+.movie-card,
+.archive-card,
+.back-link {
+  border: 1px solid rgba(245, 200, 91, 0.28);
+  border-radius: 8px;
+}
+
+.marquee-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
+  padding: 14px;
+  background: rgba(21, 15, 16, 0.78);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.marquee-item:hover,
+.movie-card:hover,
+.back-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 200, 91, 0.72);
+}
+
+.marquee-item span {
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.marquee-item strong {
+  color: var(--gold);
+  font-size: 1.45rem;
+}
+
+.control-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  margin: 24px 0;
+  padding: 14px;
+  background: rgba(21, 15, 16, 0.82);
+}
+
+.control-panel label,
+.control-panel span {
+  color: var(--gold);
+  font-family: Arial, "PingFang SC", sans-serif;
+  font-weight: 800;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  color: var(--ink);
+  border: 0;
+  border-radius: 8px;
+  outline: 2px solid transparent;
+  background: var(--paper);
+  font: 1rem Arial, "PingFang SC", sans-serif;
+}
+
+input:focus {
+  outline-color: var(--gold);
+}
+
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(286px, 1fr));
+  gap: 16px;
+}
+
+.movie-card {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 16px;
+  min-height: 150px;
+  padding: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 243, 208, 0.08), rgba(255, 243, 208, 0.02)),
+    rgba(21, 15, 16, 0.82);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.poster-mark,
+.archive-poster {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid rgba(37, 23, 19, 0.35);
+  background:
+    linear-gradient(155deg, var(--paper) 0 48%, var(--red) 48% 65%, var(--green) 65%),
+    var(--paper);
+}
+
+.poster-mark span,
+.archive-poster span {
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.movie-title-row,
+.archive-title-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.movie-title-row h2 {
+  margin: 0;
+  color: var(--paper);
+  font-size: 1.16rem;
+  line-height: 1.35;
+}
+
+.movie-title-row strong,
+.archive-title-row strong {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  color: var(--ink);
+  border-radius: 8px;
+  background: var(--gold);
+  font-family: Arial, "PingFang SC", sans-serif;
+}
+
+.movie-copy p {
+  margin: 9px 0 14px;
+  color: rgba(255, 243, 208, 0.72);
+  font-family: Arial, "PingFang SC", sans-serif;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips span {
+  padding: 4px 9px;
+  border: 1px solid rgba(245, 200, 91, 0.26);
+  border-radius: 999px;
+  color: var(--gold);
+  font: 0.8rem Arial, "PingFang SC", sans-serif;
+}
+
+.empty-state {
+  padding: 34px;
+  text-align: center;
+  color: rgba(255, 243, 208, 0.72);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  margin-bottom: 18px;
+  padding: 0 15px;
+  background: rgba(21, 15, 16, 0.82);
+  color: var(--gold);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.archive-card {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.36fr) minmax(0, 1fr);
+  gap: 28px;
+  padding: 26px;
+  background:
+    linear-gradient(135deg, rgba(122, 33, 31, 0.62), rgba(21, 15, 16, 0.92)),
+    var(--night);
+  box-shadow: var(--shadow);
+}
+
+.archive-poster {
+  min-height: 440px;
+}
+
+.archive-poster span {
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+}
+
+.archive-title-row h1 {
+  margin-bottom: 24px;
+  color: var(--paper);
+  font-size: clamp(2.3rem, 5.4vw, 5rem);
+  line-height: 0.98;
+}
+
+.archive-title-row strong {
+  font-size: 1.2rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+.facts div {
+  padding: 14px;
+  border: 1px solid rgba(245, 200, 91, 0.24);
+  border-radius: 8px;
+  background: rgba(21, 15, 16, 0.56);
+}
+
+.facts dt {
+  margin-bottom: 8px;
+  color: var(--gold);
+  font: 0.78rem Arial, "PingFang SC", sans-serif;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--cream);
+  line-height: 1.65;
+}
+
+.summary {
+  padding-top: 22px;
+  border-top: 1px solid rgba(245, 200, 91, 0.24);
+}
+
+.summary h2 {
+  margin-bottom: 12px;
+  color: var(--paper);
+  font-size: 1.32rem;
+}
+
+.summary p {
+  margin-bottom: 0;
+  color: rgba(255, 243, 208, 0.78);
+  font-size: 1.06rem;
+  line-height: 1.95;
+}
+
+@media (max-width: 820px) {
+  .page-shell,
+  .detail-shell {
+    width: min(100% - 24px, 1160px);
+    padding-top: 18px;
+  }
+
+  .hero {
+    padding: 22px;
+  }
+
+  .film-strip {
+    display: none;
+  }
+
+  .hero-copy,
+  .marquee {
+    margin-left: 0;
+  }
+
+  .marquee {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel,
+  .archive-card {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-card {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+
+  .archive-poster {
+    min-height: 240px;
+  }
+
+  .archive-title-row {
+    flex-direction: column;
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+  }
+}
